@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>현업자가 알려주는 통신비 | 30초 통신비 자가 진단</title>
+  <meta name="description" content="로그인·본인인증 없이 현재 요금과 희망 기종만으로 예상 월 납부액과 절감 폭을 30초 만에 확인해 보세요." />
+
+  <!-- 카톡·블로그 링크 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="현업자가 알려주는 통신비" />
+  <meta property="og:title" content="30초 통신비 자가 진단기 | 현업자가 알려주는 통신비" />
+  <meta property="og:description" content="본인인증 없이 현재 요금·희망 기종·중고 반납만으로 예상 월 납부액과 통신비 절감 폭을 바로 계산해 보세요." />
+  <meta property="og:url" content="https://telecomsite-lac.vercel.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="30초 통신비 자가 진단기 | 현업자가 알려주는 통신비" />
+  <meta name="twitter:description" content="본인인증 없이 30초 만에 예상 월 통신비와 절감 폭을 확인하세요." />
+
   <style>
     :root {
       --primary: #2563eb;
@@ -45,6 +57,14 @@
     }
     .radio-btn input:checked + span { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); font-weight: 800; }
 
+    /* 인터넷·가족 결합 체크박스 칩 스타일 */
+    .check-chips { display: flex; flex-direction: column; gap: 8px; }
+    .chip-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: #334155; cursor: pointer; background: #fff; transition: all 0.15s; margin-bottom: 0;
+    }
+    .chip-item:has(input:checked) { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); }
+    .chip-item input { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+
     .btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -64,14 +84,47 @@
 
     .notice { background: #f1f5f9; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #475569; line-height: 1.55; }
 
-    .checkbox-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; color: #334155; cursor: pointer; }
-    .checkbox-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; color: #334155; cursor: pointer; font-weight: 500; }
+    .checkbox-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+    .privacy-link-btn {
+      background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; margin-left: 4px; padding: 0;
+    }
 
     .status-msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
 
-    footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 24px; }
+    /* 하단 FAQ */
+    .faq-card { padding: 18px 20px; }
+    .faq-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .faq-item summary {
+      font-size: 13.5px; font-weight: 700; color: #1e293b; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 16px; color: var(--primary); font-weight: 800; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { font-size: 12.5px; color: #475569; margin-top: 8px; line-height: 1.6; word-break: keep-all; }
+
+    /* 개인정보 이용 설명서 모달 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 480px; max-height: 82vh; overflow-y: auto; border-radius: 16px; padding: 22px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-header h2 { font-size: 16px; font-weight: 800; color: var(--text); }
+    .modal-close { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 18px; cursor: pointer; color: #334155; }
+    .policy-section { margin-bottom: 14px; font-size: 13px; color: #334155; line-height: 1.6; }
+    .policy-section h3 { font-size: 13.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .policy-section ul { padding-left: 18px; margin-top: 4px; }
+    .policy-section li { margin-bottom: 3px; }
+
+    footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 20px; line-height: 1.8; }
+    footer button { background: none; border: none; color: #64748b; font-size: 12px; text-decoration: underline; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -100,6 +153,25 @@
         <label for="currentBill">현재 월 평균 통신비 (원)</label>
         <input type="number" id="currentBill" placeholder="예: 89000" value="89000" step="1000" min="0" />
         <div class="hint">단말기 할부금 + 요금제 합산 금액을 입력해 주세요.</div>
+      </div>
+
+      <div class="field">
+        <label>인터넷 · 가족 결합 여부 (해당 시 체크)</label>
+        <div class="check-chips">
+          <label class="chip-item">
+            <input type="checkbox" name="bundle" value="인터넷/TV 이용 중" />
+            <span>인터넷 / TV를 함께 이용 중이에요</span>
+          </label>
+          <label class="chip-item">
+            <input type="checkbox" name="bundle" value="가족 결합 적용 중" />
+            <span>가족 결합 할인을 받고 있어요</span>
+          </label>
+          <label class="chip-item">
+            <input type="checkbox" name="bundle" value="인터넷 약정 만료(3년 이상)" />
+            <span>인터넷을 3년 이상 써서 약정이 끝났어요</span>
+          </label>
+        </div>
+        <div class="hint">결합 상태에 따라 월 5,500원~3만 원 이상 추가 절감 여지가 생깁니다.</div>
       </div>
     </div>
 
@@ -196,11 +268,12 @@
         <tr><td>최종 할부원금</td><td id="resPrincipal">-</td></tr>
         <tr><td>월 단말기 할부금 (24개월, 연 5.9%)</td><td id="resInstallment">-</td></tr>
         <tr><td>기준 월 요금제</td><td id="resPlan">-</td></tr>
+        <tr><td>선택한 결합 상태</td><td id="resBundle">-</td></tr>
       </table>
 
       <div class="notice">
         ※ 위 금액은 24개월 할부(연 5.9% 원리금균등) 및 보수적 지원금·보상가 기준의 참고용 시뮬레이션입니다.
-        정확한 조건은 통신사 앱 청구서 스크린샷 확인 후 안내해 드립니다.
+        결합할인·선택약정(25%) 적용 여부에 따라 실제 금액은 더 낮아질 수 있습니다.
       </div>
     </div>
 
@@ -221,7 +294,10 @@
 
       <label class="checkbox-row">
         <input type="checkbox" id="optInPrivacy" checked />
-        <span>[필수] 통신비 진단 안내를 위한 연락처 수집·이용에 동의합니다.</span>
+        <span>
+          [필수] 통신비 진단 안내를 위한 개인정보 수집·이용에 동의합니다.
+          <button type="button" class="privacy-link-btn" id="openPrivacyBtn">이용설명서 보기</button>
+        </span>
       </label>
 
       <label class="checkbox-row">
@@ -235,7 +311,73 @@
       <div class="status-msg" id="statusMsg"></div>
     </div>
 
-    <footer>© 현업자가 알려주는 통신비 · 정보성 자가 진단 도구</footer>
+    <!-- 하단 초간단 FAQ (3줄) -->
+    <div class="card faq-card">
+      <div class="faq-title">자주 묻는 질문 (FAQ)</div>
+
+      <details class="faq-item">
+        <summary>Q. 왜 본인인증(OTP)이나 신분증을 요구하지 않나요?</summary>
+        <p>스미싱·개인정보 유출 걱정을 없애기 위해 자가 진단 및 1차 상담 단계에서는 어떠한 본인인증이나 민감정보도 요구하지 않습니다. 원하시는 경우에만 통신사 앱 청구서 화면을 참고해 절감 가능 여부를 안내합니다.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. 진단을 신청하면 개통이나 가입을 강요하나요?</summary>
+        <p>아닙니다. 현재 요금제와 약정 구조에서 새는 돈이 있는지, 기기변경·결합 시 유리한 조건이 있는지만 객관적으로 정리해 드립니다. 비교해 보신 뒤 원치 않으시면 진행하지 않으셔도 됩니다.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. 계산기 금액과 실제 매장·온라인 조건이 다른 이유는 뭔가요?</summary>
+        <p>계산기는 과장된 조건을 피하기 위해 지원금과 중고 보상가를 보수적으로 반영했습니다. 실제 개통 시점의 공시지원금, 선택약정(25% 할인), 가족·인터넷 결합 여부에 따라 최종 월 납부액은 더 낮아질 수 있습니다.</p>
+      </details>
+    </div>
+
+    <footer>
+      © 현업자가 알려주는 통신비 · 정보성 자가 진단 도구<br />
+      <button type="button" id="footerPrivacyBtn">개인정보 수집·이용 설명서</button>
+    </footer>
+  </div>
+
+  <!-- 개인정보 수집·이용 설명서 모달 -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="privacyModalTitle">개인정보 수집·이용 설명서</h2>
+        <button type="button" class="modal-close" id="closePrivacyBtn" aria-label="닫기">&times;</button>
+      </div>
+
+      <div class="policy-section">
+        <h3>1. 수집하는 개인정보 항목</h3>
+        <ul>
+          <li><strong>필수 항목:</strong> 성함(또는 닉네임), 연락처(휴대전화번호), 현재 통신사, 월 평균 통신비, 인터넷·가족 결합 여부, 희망 기종 및 중고 반납 선택 정보</li>
+          <li><strong>선택 항목:</strong> 30일 뒤 지원금 변동 재진단 알림 수신 동의 여부</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>2. 개인정보의 수집 및 이용 목적</h3>
+        <ul>
+          <li>통신비 자가 진단 결과에 따른 맞춤형 요금·결합·기기변경 상세 안내</li>
+          <li>선택 동의 시 30일 경과 후 지원금 변동 및 재진단 안내 발송</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3>3. 보유 및 이용 기간</h3>
+        <p>수집일로부터 <strong>최대 6개월</strong> 보관 후 지체 없이 파기합니다. 단, 이용자가 삭제·파기를 요청하거나 상담 목적 달성 후 추가 안내를 원하지 않는 경우 즉시 파기합니다.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>4. 제3자 제공 및 민감정보 미수집 안내</h3>
+        <p>수집된 정보는 <strong>어떠한 외부 제3자에게도 판매·제공하지 않습니다.</strong> 또한 진단 신청 단계에서는 주민등록번호, 계좌번호, 본인인증(OTP) 등 민감정보를 절대 수집하지 않습니다.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3>5. 동의 거부 권리 및 불이익</h3>
+        <p>이용자는 개인정보 수집·이용에 동의하지 않을 권리가 있습니다. 다만 필수 항목 동의 거부 시 무료 상세 진단 결과 안내 서비스 이용이 제한될 수 있으며, 동의 없이도 상단 30초 자가 진단 계산기는 자유롭게 이용하실 수 있습니다.</p>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="confirmPrivacyBtn">확인했습니다</button>
+    </div>
   </div>
 
   <script>
@@ -299,9 +441,16 @@
       return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
     }
 
+    function getSelectedBundles() {
+      const checked = Array.from(document.querySelectorAll('input[name="bundle"]:checked'))
+        .map(el => el.value);
+      return checked.length > 0 ? checked.join(", ") : "해당 없음";
+    }
+
     document.getElementById("calcBtn").addEventListener("click", () => {
       const carrier = document.querySelector('input[name="carrier"]:checked').value;
       const currentBill = Number(document.getElementById("currentBill").value) || 0;
+      const bundleInfo = getSelectedBundles();
       const modelKey = document.getElementById("targetModel").value;
       const tradeKey = document.getElementById("tradeInModel").value;
 
@@ -324,6 +473,7 @@
       document.getElementById("resPrincipal").textContent = fmt(principal);
       document.getElementById("resInstallment").textContent = fmt(monthlyInstallment);
       document.getElementById("resPlan").textContent = `${model.planName} (${fmt(model.planFee)})`;
+      document.getElementById("resBundle").textContent = bundleInfo;
       document.getElementById("resMonthlyTotal").textContent = fmt(monthlyTotal);
 
       if (currentBill > 0) {
@@ -341,6 +491,7 @@
       lastCalc = {
         carrier,
         currentBill,
+        bundleInfo,
         targetModel: model.name,
         tradeInModel: trade.name,
         appliedSubsidy,
@@ -385,11 +536,13 @@
       btn.disabled = true;
       btn.textContent = "접수 중...";
 
+      // 제출 직전 결합 체크박스 최신 상태 반영
       const payload = {
         name,
         phone,
         reminderOptIn: reminderOk ? "Y" : "N",
-        ...lastCalc
+        ...lastCalc,
+        bundleInfo: getSelectedBundles()
       };
 
       try {
@@ -408,6 +561,23 @@
         btn.disabled = false;
         btn.textContent = "무료 상세 진단 신청하기";
       }
+    });
+
+    // 개인정보 이용설명서 모달 제어
+    const privacyModal = document.getElementById("privacyModal");
+    function openModal(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      privacyModal.classList.add("open");
+    }
+    function closeModal() {
+      privacyModal.classList.remove("open");
+    }
+    document.getElementById("openPrivacyBtn").addEventListener("click", openModal);
+    document.getElementById("footerPrivacyBtn").addEventListener("click", openModal);
+    document.getElementById("closePrivacyBtn").addEventListener("click", closeModal);
+    document.getElementById("confirmPrivacyBtn").addEventListener("click", closeModal);
+    privacyModal.addEventListener("click", (e) => {
+      if (e.target === privacyModal) closeModal();
     });
   </script>
 </body>
