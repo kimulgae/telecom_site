@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>현업자가 알려주는 통신비 | 30초 통신비 자가 진단</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding: 20px 14px 60px; }
+    .container { max-width: 540px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .badge { display: inline-block; background: var(--accent-bg); color: var(--primary); font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+    .header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; word-break: keep-all; }
+    .header p { font-size: 14px; color: var(--muted); word-break: keep-all; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    .section-title { font-size: 16px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    input[type="text"], input[type="tel"], input[type="number"], select {
+      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; color: var(--text); outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    .radio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .radio-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .radio-btn { position: relative; }
+    .radio-btn input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-btn span {
+      display: block; text-align: center; padding: 11px 8px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; background: #fff; transition: all 0.15s;
+    }
+    .radio-btn input:checked + span { border-color: var(--primary); background: var(--accent-bg); color: var(--primary); font-weight: 800; }
+
+    .btn { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: background 0.2s; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .result-box { display: none; }
+    .result-box.active { display: block; }
+    .highlight { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 16px; }
+    .highlight .label { font-size: 13px; opacity: 0.9; margin-bottom: 4px; }
+    .highlight .amount { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; }
+    .highlight .sub { font-size: 13px; opacity: 0.9; margin-top: 6px; }
+
+    .breakdown { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+    .breakdown td { padding: 10px 4px; border-bottom: 1px solid var(--border); }
+    .breakdown td:last-child { text-align: right; font-weight: 700; }
+    .breakdown tr:last-child td { border-bottom: none; }
+
+    .notice { background: #f1f5f9; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #475569; line-height: 1.55; }
+
+    .checkbox-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; color: #334155; cursor: pointer; }
+    .checkbox-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .status-msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
+    .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
+
+    footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 24px; }
+  </style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=230798"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">현업자가 알려주는 통신비</div>
+      <h1>30초 통신비 자가 진단기</h1>
+      <p>로그인·본인인증 없이 현재 요금과 희망 기종만으로<br />예상 월 납부액과 절감 폭을 바로 확인해 보세요.</p>
+    </div>
+
+    <!-- STEP 1: 현재 상태 -->
+    <div class="card">
+      <div class="section-title"><span class="step-num">1</span> 현재 통신 상태</div>
+
+      <div class="field">
+        <label>현재 사용 중인 통신사</label>
+        <div class="radio-grid">
+          <label class="radio-btn"><input type="radio" name="carrier" value="SKT" checked /><span>SKT</span></label>
+          <label class="radio-btn"><input type="radio" name="carrier" value="KT" /><span>KT</span></label>
+          <label class="radio-btn"><input type="radio" name="carrier" value="LG U+" /><span>LG U+</span></label>
+          <label class="radio-btn"><input type="radio" name="carrier" value="알뜰폰" /><span>알뜰폰</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="currentBill">현재 월 평균 통신비 (원)</label>
+        <input type="number" id="currentBill" placeholder="예: 89000" value="89000" step="1000" min="0" />
+        <div class="hint">단말기 할부금 + 요금제 합산 금액을 입력해 주세요.</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: 희망 기종 & 반납 -->
+    <div class="card">
+      <div class="section-title"><span class="step-num">2</span> 희망 기종 및 중고 반납</div>
+
+      <div class="field">
+        <label for="targetModel">희망 기종 선택</label>
+        <select id="targetModel">
+          <option value="s26">갤럭시 S26 (출고가 1,155,000원 / 115요금제 기준)</option>
+          <option value="s26_plus">갤럭시 S26+ (출고가 1,353,000원 / 115요금제 기준)</option>
+          <option value="s26_ultra">갤럭시 S26 울트라 (출고가 1,698,400원 / 115요금제 기준)</option>
+          <option value="iphone17">아이폰 17 (출고가 1,250,000원 / 115요금제 기준)</option>
+          <option value="buddy5">갤럭시 버디5 효도폰 (출고가 399,300원 / 47요금제 기준)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tradeInModel">쓰던 폰 반납 여부 (예상 보상가 자동 반영)</label>
+        <select id="tradeInModel">
+          <option value="none">반납 안 함 (0원)</option>
+          <option value="s24">갤럭시 S24 시리즈</option>
+          <option value="s23">갤럭시 S23 시리즈</option>
+          <option value="iphone15">아이폰 15 시리즈</option>
+          <option value="iphone14">아이폰 14 시리즈</option>
+          <option value="etc">기타 보급형·구형 모델</option>
+        </select>
+        <div class="hint">보수적 기준 적용: (B+ 시세와 파손 시세 평균) - 20만 원 (최소 0원)</div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="calcBtn">예상 통신비 계산하기</button>
+    </div>
+
+    <!-- STEP 3: 진단 결과 -->
+    <div class="card result-box" id="resultBox">
+      <div class="section-title"><span class="step-num">3</span> 진단 결과 (24개월 할부 · 연 5.9% 기준)</div>
+
+      <div class="highlight">
+        <div class="label">예상 월 총 납부액 (요금제 + 단말기 할부)</div>
+        <div class="amount" id="resMonthlyTotal">-</div>
+        <div class="sub" id="resDiffText">-</div>
+      </div>
+
+      <table class="breakdown">
+        <tr><td>선택 기종 출고가</td><td id="resRetail">-</td></tr>
+        <tr><td>예상 공시·추가 지원금 (보수적 30% 반영)</td><td id="resSubsidy">-</td></tr>
+        <tr><td>쓰던 폰 예상 보상가</td><td id="resTradeIn">-</td></tr>
+        <tr><td>최종 할부원금</td><td id="resPrincipal">-</td></tr>
+        <tr><td>월 단말기 할부금 (24개월, 연 5.9%)</td><td id="resInstallment">-</td></tr>
+        <tr><td>기준 월 요금제</td><td id="resPlan">-</td></tr>
+      </table>
+
+      <div class="notice">
+        ※ 위 금액은 24개월 할부(연 5.9% 원리금균등) 및 보수적 지원금·보상가 기준의 참고용 시뮬레이션입니다.
+        정확한 조건은 통신사 앱 청구서 스크린샷 확인 후 안내해 드립니다.
+      </div>
+    </div>
+
+    <!-- STEP 4: 상세 진단 신청 (CRM 연동) -->
+    <div class="card result-box" id="leadBox">
+      <div class="section-title"><span class="step-num">4</span> 내 청구서 기준 정확한 진단 받기</div>
+
+      <div class="field">
+        <label for="userName">성함 (또는 닉네임)</label>
+        <input type="text" id="userName" placeholder="예: 홍길동" />
+      </div>
+
+      <div class="field">
+        <label for="userPhone">연락처 (문자/카톡 안내용)</label>
+        <input type="tel" id="userPhone" placeholder="예: 010-1234-5678" />
+        <div class="hint">스미싱 방지를 위해 별도 본인인증(OTP)을 요구하지 않으며, 첫 안내 시 통신사 앱 청구서 화면만 확인합니다.</div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="optInPrivacy" checked />
+        <span>[필수] 통신비 진단 안내를 위한 연락처 수집·이용에 동의합니다.</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="optInReminder" checked />
+        <span>[선택] 30일 뒤 지원금 변동 시 재진단 알림을 받겠습니다.</span>
+      </label>
+
+      <div style="margin-top: 16px;">
+        <button type="button" class="btn btn-primary" id="submitBtn">무료 상세 진단 신청하기</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <footer>© 현업자가 알려주는 통신비 · 정보성 자가 진단 도구</footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [필수 설정] 구글 앱스크립트 배포 후 받은 웹 앱 URL을 아래 따옴표 안에 붙여넣으세요
+    // =========================================================================
+    const APPS_SCRIPT_URL = "여기에_앱스크립트_웹앱_URL을_붙여넣으세요";
+
+    // 기종별 기준 데이터 (115요금제 플래그십 / 47요금제 버디5)
+    // 지원금은 기준 지원금에서 보수적으로 30% 할인(70%만 반영) 적용
+    const MODEL_DATA = {
+      s26:       { name: "갤럭시 S26",       retail: 1155000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      s26_plus:  { name: "갤럭시 S26+",      retail: 1353000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      s26_ultra: { name: "갤럭시 S26 울트라", retail: 1698400, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      iphone17:  { name: "아이폰 17",        retail: 1250000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
+      buddy5:    { name: "갤럭시 버디5",     retail: 399300,  baseSubsidy: 350000, planName: "47 요금제",  planFee: 47000 }
+    };
+
+    // 중고 반납 시세표: (B+ 시세 + 파손 시세) / 2 - 200,000 (최소 0원)
+    const TRADE_IN_DATA = {
+      none:     { name: "반납 안 함", bPlus: 0,      broken: 0 },
+      s24:      { name: "갤럭시 S24", bPlus: 520000, broken: 240000 },
+      s23:      { name: "갤럭시 S23", bPlus: 380000, broken: 160000 },
+      iphone15: { name: "아이폰 15",  bPlus: 640000, broken: 320000 },
+      iphone14: { name: "아이폰 14",  bPlus: 460000, broken: 220000 },
+      etc:      { name: "기타 모델",  bPlus: 150000, broken: 50000 }
+    };
+
+    let lastCalc = null;
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString("ko-KR") + "원";
+    }
+
+    function calcMonthlyInstallment(principal, months = 24, annualRate = 0.059) {
+      if (principal <= 0) return 0;
+      const r = annualRate / 12;
+      return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const carrier = document.querySelector('input[name="carrier"]:checked').value;
+      const currentBill = Number(document.getElementById("currentBill").value) || 0;
+      const modelKey = document.getElementById("targetModel").value;
+      const tradeKey = document.getElementById("tradeInModel").value;
+
+      const model = MODEL_DATA[modelKey];
+      const trade = TRADE_IN_DATA[tradeKey];
+
+      // 지원금 30% 보수적 차감 (70% 반영)
+      const appliedSubsidy = Math.round(model.baseSubsidy * 0.7);
+
+      // 중고 보상가: (B+와 파손 평균) - 200,000 (최소 0)
+      const tradeInVal = tradeKey === "none"
+        ? 0
+        : Math.max(0, Math.round(((trade.bPlus + trade.broken) / 2) - 200000));
+
+      const principal = Math.max(0, model.retail - appliedSubsidy - tradeInVal);
+      const monthlyInstallment = Math.round(calcMonthlyInstallment(principal, 24, 0.059));
+      const monthlyTotal = monthlyInstallment + model.planFee;
+      const diff = currentBill - monthlyTotal;
+
+      document.getElementById("resRetail").textContent = fmt(model.retail);
+      document.getElementById("resSubsidy").textContent = "-" + fmt(appliedSubsidy);
+      document.getElementById("resTradeIn").textContent = "-" + fmt(tradeInVal);
+      document.getElementById("resPrincipal").textContent = fmt(principal);
+      document.getElementById("resInstallment").textContent = fmt(monthlyInstallment);
+      document.getElementById("resPlan").textContent = `${model.planName} (${fmt(model.planFee)})`;
+      document.getElementById("resMonthlyTotal").textContent = fmt(monthlyTotal);
+
+      if (currentBill > 0) {
+        if (diff > 0) {
+          document.getElementById("resDiffText").textContent = `현재보다 월 약 ${fmt(diff)} 절감 예상 (24개월 약 ${fmt(diff * 24)})`;
+        } else if (diff < 0) {
+          document.getElementById("resDiffText").textContent = `현재보다 월 약 ${fmt(Math.abs(diff))} 증가 예상 (요금제 하향·결합 시 추가 절감 가능)`;
+        } else {
+          document.getElementById("resDiffText").textContent = "현재 요금과 비슷한 수준입니다.";
+        }
+      } else {
+        document.getElementById("resDiffText").textContent = "결합할인·선택약정 적용 시 추가 절감 가능합니다.";
+      }
+
+      lastCalc = {
+        carrier,
+        currentBill,
+        targetModel: model.name,
+        tradeInModel: trade.name,
+        appliedSubsidy,
+        tradeInVal,
+        principal,
+        monthlyInstallment,
+        planFee: model.planFee,
+        monthlyTotal
+      };
+
+      document.getElementById("resultBox").classList.add("active");
+      document.getElementById("leadBox").classList.add("active");
+      document.getElementById("resultBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("statusMsg");
+      const name = document.getElementById("userName").value.trim();
+      const phone = document.getElementById("userPhone").value.trim();
+      const privacyOk = document.getElementById("optInPrivacy").checked;
+      const reminderOk = document.getElementById("optInReminder").checked;
+
+      msgEl.className = "status-msg";
+
+      if (!privacyOk) {
+        msgEl.textContent = "개인정보 수집·이용에 동의해 주세요.";
+        msgEl.classList.add("err");
+        return;
+      }
+      if (!name || !phone) {
+        msgEl.textContent = "성함과 연락처를 모두 입력해 주세요.";
+        msgEl.classList.add("err");
+        return;
+      }
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("여기에_")) {
+        msgEl.textContent = "관리자 설정 오류: APPS_SCRIPT_URL이 아직 연결되지 않았습니다.";
+        msgEl.classList.add("err");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "접수 중...";
+
+      const payload = {
+        name,
+        phone,
+        reminderOptIn: reminderOk ? "Y" : "N",
+        ...lastCalc
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        msgEl.textContent = "접수가 완료되었습니다! 확인 후 문자/카톡으로 안내드리겠습니다.";
+        msgEl.classList.add("ok");
+        btn.textContent = "접수 완료";
+      } catch (err) {
+        msgEl.textContent = "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+        msgEl.classList.add("err");
+        btn.disabled = false;
+        btn.textContent = "무료 상세 진단 신청하기";
+      }
+    });
+  </script>
+</body>
+</html>
