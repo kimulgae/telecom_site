@@ -38,7 +38,6 @@
     .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
 
     .radio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .radio-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .radio-btn { position: relative; }
     .radio-btn input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-btn span {
@@ -74,7 +73,6 @@
 
     footer { text-align: center; font-size: 12px; color: #94a3b8; margin-top: 24px; }
   </style>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=230798"></script>
 </head>
 <body>
   <div class="container">
@@ -112,11 +110,31 @@
       <div class="field">
         <label for="targetModel">희망 기종 선택</label>
         <select id="targetModel">
-          <option value="s26">갤럭시 S26 (출고가 1,155,000원 / 115요금제 기준)</option>
-          <option value="s26_plus">갤럭시 S26+ (출고가 1,353,000원 / 115요금제 기준)</option>
-          <option value="s26_ultra">갤럭시 S26 울트라 (출고가 1,698,400원 / 115요금제 기준)</option>
-          <option value="iphone17">아이폰 17 (출고가 1,250,000원 / 115요금제 기준)</option>
-          <option value="buddy5">갤럭시 버디5 효도폰 (출고가 399,300원 / 47요금제 기준)</option>
+          <optgroup label="갤럭시 S26 / 폴더블 최신형 (115요금제 기준)">
+            <option value="s26">갤럭시 S26 (출고가 1,155,000원)</option>
+            <option value="s26_plus">갤럭시 S26+ (출고가 1,353,000원)</option>
+            <option value="s26_ultra">갤럭시 S26 울트라 (출고가 1,698,400원)</option>
+            <option value="zflip8">갤럭시 Z 플립8 (출고가 1,485,000원)</option>
+            <option value="zfold8">갤럭시 Z 폴드8 (출고가 2,229,700원)</option>
+          </optgroup>
+          <optgroup label="갤럭시 S25 시리즈 (115요금제 기준)">
+            <option value="s25">갤럭시 S25 (출고가 1,155,000원)</option>
+            <option value="s25_plus">갤럭시 S25+ (출고가 1,353,000원)</option>
+            <option value="s25_ultra">갤럭시 S25 울트라 (출고가 1,698,400원)</option>
+          </optgroup>
+          <optgroup label="아이폰 18 / 17 시리즈 (115요금제 기준)">
+            <option value="iphone18">아이폰 18 (출고가 1,290,000원)</option>
+            <option value="iphone18_air">아이폰 18 에어 (출고가 1,450,000원)</option>
+            <option value="iphone18_pro">아이폰 18 프로 (출고가 1,590,000원)</option>
+            <option value="iphone18_promax">아이폰 18 프로 맥스 (출고가 1,920,000원)</option>
+            <option value="iphone17">아이폰 17 (출고가 1,250,000원)</option>
+            <option value="iphone17_pro">아이폰 17 프로 (출고가 1,550,000원)</option>
+          </optgroup>
+          <optgroup label="효도폰 · 실속 보급형 (47요금제 기준)">
+            <option value="buddy5">갤럭시 버디5 (출고가 399,300원 / 47요금제)</option>
+            <option value="a36">갤럭시 A36 (출고가 499,400원 / 47요금제)</option>
+            <option value="a56">갤럭시 A56 (출고가 649,000원 / 47요금제)</option>
+          </optgroup>
         </select>
       </div>
 
@@ -124,11 +142,36 @@
         <label for="tradeInModel">쓰던 폰 반납 여부 (예상 보상가 자동 반영)</label>
         <select id="tradeInModel">
           <option value="none">반납 안 함 (0원)</option>
-          <option value="s24">갤럭시 S24 시리즈</option>
-          <option value="s23">갤럭시 S23 시리즈</option>
-          <option value="iphone15">아이폰 15 시리즈</option>
-          <option value="iphone14">아이폰 14 시리즈</option>
-          <option value="etc">기타 보급형·구형 모델</option>
+          <optgroup label="갤럭시 S 시리즈">
+            <option value="s25_ultra">갤럭시 S25 울트라</option>
+            <option value="s25">갤럭시 S25 / S25+</option>
+            <option value="s24_ultra">갤럭시 S24 울트라</option>
+            <option value="s24">갤럭시 S24 / S24+</option>
+            <option value="s23_ultra">갤럭시 S23 울트라</option>
+            <option value="s23">갤럭시 S23 / S23+</option>
+            <option value="s22">갤럭시 S22 시리즈</option>
+          </optgroup>
+          <optgroup label="갤럭시 Z 폴더블 시리즈">
+            <option value="zfold7">갤럭시 Z 폴드7</option>
+            <option value="zflip7">갤럭시 Z 플립7</option>
+            <option value="zfold6">갤럭시 Z 폴드6</option>
+            <option value="zflip6">갤럭시 Z 플립6</option>
+            <option value="z5">갤럭시 Z 플립5 / 폴드5</option>
+          </optgroup>
+          <optgroup label="아이폰 시리즈">
+            <option value="iphone17_pro">아이폰 17 프로 / 프로 맥스</option>
+            <option value="iphone17">아이폰 17 / 에어</option>
+            <option value="iphone16_pro">아이폰 16 프로 / 프로 맥스</option>
+            <option value="iphone16">아이폰 16 / 플러스</option>
+            <option value="iphone15_pro">아이폰 15 프로 / 프로 맥스</option>
+            <option value="iphone15">아이폰 15 / 플러스</option>
+            <option value="iphone14_pro">아이폰 14 프로 / 프로 맥스</option>
+            <option value="iphone14">아이폰 14 / 플러스</option>
+            <option value="iphone13">아이폰 13 시리즈</option>
+          </optgroup>
+          <optgroup label="기타 기종">
+            <option value="etc">기타 보급형·구형 모델</option>
+          </optgroup>
         </select>
         <div class="hint">보수적 기준 적용: (B+ 시세와 파손 시세 평균) - 20만 원 (최소 0원)</div>
       </div>
@@ -201,24 +244,61 @@
     // =========================================================================
     const APPS_SCRIPT_URL = "여기에_앱스크립트_웹앱_URL을_붙여넣으세요";
 
-    // 기종별 기준 데이터 (115요금제 플래그십 / 47요금제 버디5)
+    // 기종별 기준 데이터 (플래그십 115요금제 / 효도·보급형 47요금제)
     // 지원금은 기준 지원금에서 보수적으로 30% 할인(70%만 반영) 적용
     const MODEL_DATA = {
-      s26:       { name: "갤럭시 S26",       retail: 1155000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
-      s26_plus:  { name: "갤럭시 S26+",      retail: 1353000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
-      s26_ultra: { name: "갤럭시 S26 울트라", retail: 1698400, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
-      iphone17:  { name: "아이폰 17",        retail: 1250000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
-      buddy5:    { name: "갤럭시 버디5",     retail: 399300,  baseSubsidy: 350000, planName: "47 요금제",  planFee: 47000 }
+      // 갤럭시 최신형
+      s26:             { name: "갤럭시 S26",        retail: 1155000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      s26_plus:        { name: "갤럭시 S26+",       retail: 1353000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      s26_ultra:       { name: "갤럭시 S26 울트라",  retail: 1698400, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      zflip8:          { name: "갤럭시 Z 플립8",     retail: 1485000, baseSubsidy: 550000, planName: "115 요금제", planFee: 115000 },
+      zfold8:          { name: "갤럭시 Z 폴드8",     retail: 2229700, baseSubsidy: 600000, planName: "115 요금제", planFee: 115000 },
+      // 갤럭시 S25 시리즈
+      s25:             { name: "갤럭시 S25",        retail: 1155000, baseSubsidy: 600000, planName: "115 요금제", planFee: 115000 },
+      s25_plus:        { name: "갤럭시 S25+",       retail: 1353000, baseSubsidy: 600000, planName: "115 요금제", planFee: 115000 },
+      s25_ultra:       { name: "갤럭시 S25 울트라",  retail: 1698400, baseSubsidy: 600000, planName: "115 요금제", planFee: 115000 },
+      // 아이폰 18 / 17 시리즈
+      iphone18:        { name: "아이폰 18",         retail: 1290000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
+      iphone18_air:    { name: "아이폰 18 에어",     retail: 1450000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
+      iphone18_pro:    { name: "아이폰 18 프로",     retail: 1590000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
+      iphone18_promax: { name: "아이폰 18 프로 맥스", retail: 1920000, baseSubsidy: 450000, planName: "115 요금제", planFee: 115000 },
+      iphone17:        { name: "아이폰 17",         retail: 1250000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      iphone17_pro:    { name: "아이폰 17 프로",     retail: 1550000, baseSubsidy: 500000, planName: "115 요금제", planFee: 115000 },
+      // 효도폰 · 보급형
+      buddy5:          { name: "갤럭시 버디5",       retail: 399300,  baseSubsidy: 350000, planName: "47 요금제",  planFee: 47000 },
+      a36:             { name: "갤럭시 A36",        retail: 499400,  baseSubsidy: 350000, planName: "47 요금제",  planFee: 47000 },
+      a56:             { name: "갤럭시 A56",        retail: 649000,  baseSubsidy: 380000, planName: "47 요금제",  planFee: 47000 }
     };
 
     // 중고 반납 시세표: (B+ 시세 + 파손 시세) / 2 - 200,000 (최소 0원)
     const TRADE_IN_DATA = {
-      none:     { name: "반납 안 함", bPlus: 0,      broken: 0 },
-      s24:      { name: "갤럭시 S24", bPlus: 520000, broken: 240000 },
-      s23:      { name: "갤럭시 S23", bPlus: 380000, broken: 160000 },
-      iphone15: { name: "아이폰 15",  bPlus: 640000, broken: 320000 },
-      iphone14: { name: "아이폰 14",  bPlus: 460000, broken: 220000 },
-      etc:      { name: "기타 모델",  bPlus: 150000, broken: 50000 }
+      none:         { name: "반납 안 함",              bPlus: 0,       broken: 0 },
+      // 갤럭시 S
+      s25_ultra:    { name: "갤럭시 S25 울트라",        bPlus: 920000,  broken: 460000 },
+      s25:          { name: "갤럭시 S25 / S25+",       bPlus: 680000,  broken: 340000 },
+      s24_ultra:    { name: "갤럭시 S24 울트라",        bPlus: 740000,  broken: 360000 },
+      s24:          { name: "갤럭시 S24 / S24+",       bPlus: 520000,  broken: 240000 },
+      s23_ultra:    { name: "갤럭시 S23 울트라",        bPlus: 540000,  broken: 240000 },
+      s23:          { name: "갤럭시 S23 / S23+",       bPlus: 380000,  broken: 160000 },
+      s22:          { name: "갤럭시 S22 시리즈",        bPlus: 240000,  broken: 100000 },
+      // 갤럭시 Z
+      zfold7:       { name: "갤럭시 Z 폴드7",           bPlus: 1050000, broken: 450000 },
+      zflip7:       { name: "갤럭시 Z 플립7",           bPlus: 620000,  broken: 260000 },
+      zfold6:       { name: "갤럭시 Z 폴드6",           bPlus: 800000,  broken: 340000 },
+      zflip6:       { name: "갤럭시 Z 플립6",           bPlus: 460000,  broken: 180000 },
+      z5:           { name: "갤럭시 Z 플립5 / 폴드5",   bPlus: 340000,  broken: 140000 },
+      // 아이폰
+      iphone17_pro: { name: "아이폰 17 프로 / 맥스",    bPlus: 1120000, broken: 600000 },
+      iphone17:     { name: "아이폰 17 / 에어",         bPlus: 840000,  broken: 440000 },
+      iphone16_pro: { name: "아이폰 16 프로 / 맥스",    bPlus: 920000,  broken: 480000 },
+      iphone16:     { name: "아이폰 16 / 플러스",       bPlus: 680000,  broken: 340000 },
+      iphone15_pro: { name: "아이폰 15 프로 / 맥스",    bPlus: 760000,  broken: 380000 },
+      iphone15:     { name: "아이폰 15 / 플러스",       bPlus: 580000,  broken: 280000 },
+      iphone14_pro: { name: "아이폰 14 프로 / 맥스",    bPlus: 580000,  broken: 280000 },
+      iphone14:     { name: "아이폰 14 / 플러스",       bPlus: 440000,  broken: 200000 },
+      iphone13:     { name: "아이폰 13 시리즈",         bPlus: 340000,  broken: 150000 },
+      // 기타
+      etc:          { name: "기타 보급형·구형 모델",    bPlus: 150000,  broken: 50000 }
     };
 
     let lastCalc = null;
@@ -312,7 +392,7 @@
         msgEl.classList.add("err");
         return;
       }
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("여기에_")) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("AKfycbyU5ZfbTU2Tj8k8cZaXLhx0eFyWROLhQy3KN2KCjTIMNsgSytHr3Eiwe6svT82P97MVTg")) {
         msgEl.textContent = "관리자 설정 오류: APPS_SCRIPT_URL이 아직 연결되지 않았습니다.";
         msgEl.classList.add("err");
         return;
